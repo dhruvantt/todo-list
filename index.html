@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>Daily Planner</h1>
+  </header>
+
+  <main class="layout">
+    <!-- Month calendar -->
+    <section class="card calendar-card" aria-label="Calendar">
+      <div class="cal-header">
+        <button type="button" id="prev-month" class="btn-ghost" aria-label="Previous month">&lsaquo;</button>
+        <h2 id="cal-title"></h2>
+        <button type="button" id="next-month" class="btn-ghost" aria-label="Next month">&rsaquo;</button>
+      </div>
+
+      <div class="cal-weekdays" aria-hidden="true">
+        <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span>
+        <span>Thu</span><span>Fri</span><span>Sat</span>
+      </div>
+      <div id="cal-grid" class="cal-grid"></div>
+
+      <button type="button" id="go-today" class="btn-outline">Go to today</button>
+    </section>
+
+    <!-- Chosen day -->
+    <section class="card day-card" aria-label="Tasks for the selected day">
+      <div class="day-head">
+        <h2 id="day-title"></h2>
+        <p id="day-summary" class="day-summary"></p>
+      </div>
+
+      <div id="error" class="error" role="alert" hidden></div>
+
+      <form id="add-form" class="add-form">
+        <input type="text" id="new-title" maxlength="255" placeholder="What needs doing?" required>
+        <input type="time" id="new-time" aria-label="Time (optional)">
+        <button type="submit" class="btn-primary">Add</button>
+      </form>
+
+      <ul id="task-list" class="task-list"></ul>
+      <p id="empty" class="empty" hidden>No tasks for this day yet.</p>
+    </section>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
